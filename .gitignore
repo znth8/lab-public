@@ -1,0 +1,13 @@
+# Local research outputs and runtime state
+/research/runs/
+/.lab-cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.secrets/
+*.log
+.DS_Store
