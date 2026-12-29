@@ -72,5 +72,5 @@ This is an early public preview. Offline validation, deterministic packaging, a 
 
 - Version: `0.1.0-preview`
 - Edition: curated public distribution
-- Source snapshot: private LAB main at `241cd6e7f88e5c4bb471102f9b544ea76ac138f7`
+- Source snapshot: curated public distribution; upstream private-source provenance is not disclosed in this public README.
 - Public repository: [znth8/lab-public](https://github.com/znth8/lab-public)
