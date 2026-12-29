@@ -4,7 +4,7 @@
 
 LAB is a portable workspace for public-source research, bounded experiments, reproducible prototypes, and early product exploration.
 
-> This is a curated public edition. It is not a mirror of the private LAB repository and contains no private repository history, integration snapshots, credentials, or private-repository audit adapters.
+> This is a curated public edition. It is a curated public distribution and contains no confidential project history, integration snapshots, credentials, or private audit adapters.
 
 ## What is included
 
@@ -60,7 +60,7 @@ Use the starter records in `templates/` and the lifecycle guide in [docs/PROJECT
 
 ## Public-edition boundaries
 
-This repository does not include private LAB governance, private APEX/SYNC repository-audit code, private integration snapshots, Gemini assistant workflows, external-runtime notebooks, private project data, or source-repository branches and history.
+This repository does not include confidential governance material, internal repository-audit code, private integration snapshots, external-provider workflows, private project data, or unpublished source history.
 
 ## License and reuse
 
