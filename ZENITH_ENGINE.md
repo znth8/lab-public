@@ -10,7 +10,7 @@ LAB Public already has its own bounded research engine, autopilot, local runner,
 - Outputs remain local under ignored research run paths unless explicitly reviewed for publication.
 
 ## Common engine shape
-Each repository owns its own execution context and adapter. Zenith owns ecosystem orchestration and the private master map; this public repository contains no ecosystem map, private repository inventory, or internal routing data.
+This public document describes only this repository's local execution boundary. It does not publish private architecture maps, internal routing details, private repository inventories, or credentials.
 
 ## Validation
 Run `python tools/validate_lab.py`, `python -m unittest discover -s tests -v`, and `python tools/build_lab.py`.
