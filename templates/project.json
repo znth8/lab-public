@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "id": "example-project",
+  "name": "Example LAB project",
+  "status": "idea",
+  "owner": "unassigned",
+  "purpose": "Replace this example with the project's problem and intended outcome.",
+  "created_on": "2026-12-22",
+  "updated_on": "2026-12-22",
+  "scope": {
+    "in_scope": ["A bounded proof of concept"],
+    "out_of_scope": ["Production deployment"]
+  },
+  "data_classification": ["synthetic"],
+  "external_ai": {
+    "enabled": false,
+    "provider": "",
+    "data_approved": false
+  },
+  "cost_policy": {
+    "maximum_idr": 0,
+    "maximum_usd": 0,
+    "paid_services_allowed": false
+  },
+  "dependencies": [],
+  "acceptance_criteria": ["A reproducible result is recorded."]
+}

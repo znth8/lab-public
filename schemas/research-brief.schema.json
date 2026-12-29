@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/znth8/lab-public/blob/main/schemas/research-brief.schema.json",
+  "title": "LAB Research Brief",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "research_question",
+    "subquestions",
+    "search_terms",
+    "providers",
+    "data_classification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "subquestions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 250
+      }
+    },
+    "search_terms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 250
+      }
+    },
+    "providers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "crossref",
+          "arxiv",
+          "semanticscholar",
+          "wikipedia"
+        ]
+      }
+    },
+    "data_classification": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "public",
+          "synthetic"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

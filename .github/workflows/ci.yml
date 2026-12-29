@@ -1,0 +1,57 @@
+name: LAB Public Offline Validation
+
+on:
+  push:
+    branches: [main, "public/**", "feat/**"]
+    paths:
+      - "lab_research/**"
+      - "research/**"
+      - "projects/**"
+      - "experiments/**"
+      - "schemas/**"
+      - "templates/**"
+      - "tests/**"
+      - "tools/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "lab_research/**"
+      - "research/**"
+      - "projects/**"
+      - "experiments/**"
+      - "schemas/**"
+      - "templates/**"
+      - "tests/**"
+      - "tools/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-public-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate public LAB contracts
+        run: python tools/validate_lab.py
+
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -v

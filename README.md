@@ -1,52 +1,67 @@
-# APEX — Public Preview
+# LAB — Research, Experiments & Product Incubation
 
-APEX is a video-prompt engineering project. This public preview introduces the prompt-design approach through original documentation, reusable templates, and clearly identified synthetic examples.
+**LAB Public Edition `0.1.0-preview`**
 
-**This repository is a curated public edition. It is not a mirror of APEX's private source repository.**
+LAB is a portable workspace for public-source research, bounded experiments, reproducible prototypes, and early product exploration.
 
-## What APEX does
+> This is a curated public edition. It is not a mirror of the private LAB repository and contains no private repository history, integration snapshots, credentials, or private-repository audit adapters.
 
-APEX helps turn a creative brief into a structured, generator-ready video prompt package. Its public scope is limited to:
+## What is included
 
-- Creative intent and prompt requirements.
-- Story, scene, shot, and timeline structure.
-- Camera, composition, lighting, visual direction, and sound direction.
-- Character, object, environment, and temporal continuity.
-- Prompt constraints, negative prompts, and text-level quality checks.
-- Reusable prompt templates and domain examples.
+- A bounded research engine using four fixed public metadata/discovery providers.
+- A one-topic-in autonomous research workflow that plans queries, gathers evidence, deduplicates records, expands searches, and writes a traceable report.
+- Offline integrity auditing for generated research-run artifacts.
+- Project, experiment, and research-brief JSON Schemas.
+- Reusable project, experiment, prototype, and graduation templates.
+- Offline validation and unit tests.
 
-APEX is a prompt-design system. It does **not** render, generate, edit, encode, inspect, or publish video or audio media. A prompt package is an instruction for a separate media-generation tool; it is not proof that the tool will follow every instruction.
+## Quick start
 
-## Public preview contents
+Requirements: Python 3.11 or newer. The core research engine uses only the Python standard library; no package installation is required.
 
-- [Project scope](docs/PROJECT_SCOPE.md)
-- [Prompt package format](docs/PROMPT_PACKAGE_FORMAT.md)
-- [Safety, originality, and rights checklist](docs/SAFETY_AND_ORIGINALITY.md)
-- [Reusable video-prompt template](templates/VIDEO_PROMPT_TEMPLATE.md)
-- [Synthetic Food ASMR example](examples/food-asmr-synthetic.md)
-- [Synthetic Horror / Supernatural example](examples/horror-supernatural-synthetic.md)
-- [Synthetic Funny Animal example](examples/funny-animal-synthetic.md)
-- [Publication policy](docs/PUBLICATION_POLICY.md)
-- [License status](LICENSE_STATUS.md)
+Offline validation:
 
-## Important boundaries
+```bash
+python tools/validate_lab.py
+python -m unittest discover -s tests -v
+```
 
-1. The examples in this repository are newly written synthetic demonstrations. They are not excerpts from a private APEX master, historical prompt archive, customer brief, or unreleased creative project.
-2. Do not submit secrets, API keys, private prompts, personal data, confidential material, or content you do not have permission to share.
-3. Do not represent an example prompt as a validated result from a specific third-party video model.
-4. Third-party models, services, brands, and media remain subject to their own terms and policies.
-5. The public preview does not include private master files, candidate releases, internal development history, commercial rule sets, or internal governance records.
+Bounded public-source research:
+
+```bash
+python -m lab_research.autopilot --topic "autonomous research systems" --allow-network --confirm-public-data
+```
+
+Both network flags are deliberate consent gates. Use only public or synthetic topics and query text. Research output is written under `research/runs/` and ignored by Git by default.
+
+## Research boundaries
+
+- Providers: Crossref, arXiv, Semantic Scholar, and Wikipedia/MediaWiki.
+- Default autopilot ceiling: 3 rounds × 2 queries per round × 4 providers = at most 24 provider requests.
+- Requests are sequential, rate-limited, time-bounded, size-bounded, and limited to fixed HTTPS provider hosts.
+- No automatic retry, arbitrary URL crawling, API-key requirement, paid fallback, GPU, cloud runtime, or billing.
+- Optional AI is disabled by default. No model provider or credential is configured in this public edition.
+- Reports are evidence maps, not proof of truth, consensus, causality, peer review, or research quality.
+
+See [Research System](docs/RESEARCH_SYSTEM.md), [Source Connectors](docs/SOURCE_CONNECTORS.md), and [Data & Privacy](docs/DATA_AND_PRIVACY.md).
+
+## Project workflow
+
+Use the starter records in `templates/` and the lifecycle guide in [docs/PROJECT_LIFECYCLE.md](docs/PROJECT_LIFECYCLE.md). The validator enforces explicit scope, data classification, acceptance criteria, and a zero-cost policy in the supplied examples.
+
+## Public-edition boundaries
+
+This repository does not include private LAB governance, private APEX/SYNC repository-audit code, private integration snapshots, Gemini assistant workflows, external-runtime notebooks, private project data, or source-repository branches and history.
 
 ## License and reuse
 
-**No open-source or content license has been selected for this repository yet.** Public visibility on GitHub does not by itself grant general permission to reuse, modify, or redistribute the material outside GitHub's platform functionality. See [LICENSE_STATUS.md](LICENSE_STATUS.md) before using any material.
-
-Until the owner selects and publishes an appropriate license, this repository is a public read-only preview. Feedback through issues is welcome; substantive external contributions are paused.
+No open-source or content license has been selected yet. Public visibility does not by itself grant permission to reuse, modify, or redistribute the source outside applicable GitHub platform functionality. Read [LICENSE_STATUS.md](LICENSE_STATUS.md) before reusing any material.
 
 ## Status
 
-This is an early public preview. The examples demonstrate prompt structure and continuity practices; they do not claim video-render quality, model compatibility, or production qualification.
+This is an early public preview. Offline validation and public-source research tooling are included; external AI, production operation, and commercial-use permissions are not implied.
 
----
-
-APEX — Video Prompt Engineering
+- Version: `0.1.0-preview`
+- Edition: curated public distribution
+- Source snapshot: private LAB main at `241cd6e7f88e5c4bb471102f9b544ea76ac138f7`
+- Public repository: [znth8/lab-public](https://github.com/znth8/lab-public)
