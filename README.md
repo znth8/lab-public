@@ -10,6 +10,8 @@ LAB is a portable workspace for public-source research, bounded experiments, rep
 
 - A bounded research engine using four fixed public metadata/discovery providers.
 - A one-topic-in autonomous research workflow that plans queries, gathers evidence, deduplicates records, expands searches, and writes a traceable report.
+- A strict local runner for LAB-owned public/synthetic research tasks only.
+- A deterministic public-source build packager with SHA-256 manifest and short-retention CI artifact.
 - Offline integrity auditing for generated research-run artifacts.
 - Project, experiment, and research-brief JSON Schemas.
 - Reusable project, experiment, prototype, and graduation templates.
@@ -19,14 +21,21 @@ LAB is a portable workspace for public-source research, bounded experiments, rep
 
 Requirements: Python 3.11 or newer. The core research engine uses only the Python standard library; no package installation is required.
 
-Offline validation:
+Offline validation and build:
 
 ```bash
 python tools/validate_lab.py
 python -m unittest discover -s tests -v
+python tools/build_lab.py
 ```
 
-Bounded public-source research:
+Run the local bounded runner (offline by default):
+
+```bash
+python -m lab_research.runner --task examples/research-task.public.example.json
+```
+
+Direct bounded public-source research:
 
 ```bash
 python -m lab_research.autopilot --topic "autonomous research systems" --allow-network --confirm-public-data
@@ -43,7 +52,7 @@ Both network flags are deliberate consent gates. Use only public or synthetic to
 - Optional AI is disabled by default. No model provider or credential is configured in this public edition.
 - Reports are evidence maps, not proof of truth, consensus, causality, peer review, or research quality.
 
-See [Research System](docs/RESEARCH_SYSTEM.md), [Source Connectors](docs/SOURCE_CONNECTORS.md), and [Data & Privacy](docs/DATA_AND_PRIVACY.md).
+See [Research System](docs/RESEARCH_SYSTEM.md), [Source Connectors](docs/SOURCE_CONNECTORS.md), [Data & Privacy](docs/DATA_AND_PRIVACY.md), and [Build & Runner Policy](docs/BUILD_AND_RESOURCE_POLICY.md).
 
 ## Project workflow
 
@@ -59,7 +68,7 @@ No open-source or content license has been selected yet. Public visibility does 
 
 ## Status
 
-This is an early public preview. Offline validation and public-source research tooling are included; external AI, production operation, and commercial-use permissions are not implied.
+This is an early public preview. Offline validation, deterministic packaging, a bounded local runner, and public-source research tooling are included; external AI, production operation, and commercial-use permissions are not implied.
 
 - Version: `0.1.0-preview`
 - Edition: curated public distribution

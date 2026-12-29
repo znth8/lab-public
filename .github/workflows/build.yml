@@ -1,0 +1,63 @@
+name: LAB Public Build and Runner
+
+on:
+  push:
+    branches: [main, "feat/**", "public/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-public-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout public source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate public contracts
+        run: python tools/validate_lab.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build deterministic public source bundle
+        run: python tools/build_lab.py
+
+      - name: Verify bundle manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("dist")
+          manifest = json.loads((root / "build-manifest.json").read_text())
+          archive = root / manifest["archive"]
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == manifest["archive_sha256"]
+          assert manifest["file_count"] == len(manifest["files"])
+          print(f"Verified {manifest['file_count']} files; SHA-256 {manifest['archive_sha256']}")
+          PY
+
+      - name: Upload public build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-public-source-${{ github.sha }}
+          path: |
+            dist/lab-public-source.zip
+            dist/build-manifest.json
+          if-no-files-found: error
+          retention-days: 7
