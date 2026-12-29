@@ -1,0 +1,13 @@
+{
+  "task_type": "research",
+  "topic": "reproducible scientific workflows",
+  "question": "What practices improve reproducibility in scientific workflows?",
+  "data_classification": ["public"],
+  "external_ai": false,
+  "maximum_cost_idr": 0,
+  "allow_network": false,
+  "confirm_public_data": false,
+  "max_rounds": 2,
+  "queries_per_round": 2,
+  "max_documents": 40
+}
