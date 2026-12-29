@@ -12,7 +12,7 @@ DIST = ROOT / "dist"
 ALLOWLIST = (
     "README.md", "VERSION", "LICENSE_STATUS.md", "SECURITY.md",
     "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "PUBLICATION_MANIFEST.md",
-    "lab_research", "tools", "schemas", "templates", "docs",
+    "lab_research", "tools", "schemas", "templates", "examples", "docs",
     "projects/README.md", "experiments/README.md", "research/README.md",
 )
 EXCLUDED_PARTS = {".git", "__pycache__", "runs", "dist", ".secrets"}
