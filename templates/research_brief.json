@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "id": "sample-topic-map",
+  "title": "Example: mapping a research topic",
+  "research_question": "What evidence is available about a chosen research topic, and where are the important gaps?",
+  "subquestions": [
+    "What are the established definitions and core concepts?",
+    "What recent peer-reviewed publications or preprints discuss the topic?",
+    "What limitations, disagreements or unanswered questions appear in the evidence?"
+  ],
+  "search_terms": [
+    "replace with the principal research concept",
+    "replace with alternative terminology or synonyms",
+    "replace with a specific method or application"
+  ],
+  "providers": [
+    "crossref",
+    "arxiv",
+    "semanticscholar",
+    "wikipedia"
+  ],
+  "data_classification": [
+    "public"
+  ]
+}
