@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "id": "example-experiment",
+  "project_id": "example-project",
+  "title": "Example bounded experiment",
+  "status": "draft",
+  "owner": "unassigned",
+  "question": "What is the smallest question this experiment will answer?",
+  "hypothesis": "A measurable statement that can be falsified.",
+  "method": "Describe the bounded procedure.",
+  "environment": "Local environment; record exact versions before execution.",
+  "data_classification": ["synthetic"],
+  "external_ai": {
+    "enabled": false,
+    "provider": "",
+    "data_approved": false
+  },
+  "cost_policy": {
+    "maximum_idr": 0,
+    "maximum_usd": 0,
+    "paid_services_allowed": false
+  },
+  "success_criteria": ["Record a measurable expected result."],
+  "outcome": "",
+  "decision": "pending",
+  "created_on": "2026-12-22",
+  "updated_on": "2026-12-22"
+}
