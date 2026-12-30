@@ -74,3 +74,7 @@ This is an early public preview. Offline validation, deterministic packaging, a 
 - Edition: curated public distribution
 - Source snapshot: curated public distribution; upstream private-source provenance is not disclosed in this public README.
 - Public repository: [znth8/lab-public](https://github.com/znth8/lab-public)
+
+## Repository-local engine contract
+
+See [ZENITH_ENGINE.md](ZENITH_ENGINE.md) for the local execution boundary. The existing LAB research engine and runner remain authoritative; no duplicate runner was added.
