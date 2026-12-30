@@ -53,6 +53,12 @@ class TopicBriefTests(unittest.TestCase):
         self.assertTrue(any("benchmark" in q.casefold() or "evaluation" in q.casefold() for q in queries))
         self.assertFalse(any("systematic review" in q.casefold() for q in queries))
 
+    def test_standalone_literature_review_intents_are_routed_to_labrun(self):
+        for phrase in ("systematic review", "scoping review", "literature review", "meta-analysis", "evidence synthesis"):
+            with self.subTest(phrase=phrase):
+                with self.assertRaisesRegex(ResearchError, "belong to LABRUN"):
+                    build_topic_brief("applied image classification", f"Please perform a {phrase}.")
+
     def test_topic_is_required_and_bounded(self):
         with self.assertRaises(ResearchError):
             build_topic_brief(" ")
