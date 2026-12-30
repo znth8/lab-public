@@ -10,6 +10,7 @@
 - `prototype_development`
 - `product_and_design_research`
 - `human_factors_and_evaluation`
+- `mathematics_and_computational_modeling`
 
 ## Methods and subject coverage
 - Experimental design, measurement, and empirical validation
