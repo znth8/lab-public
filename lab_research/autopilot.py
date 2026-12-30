@@ -23,6 +23,10 @@ from .engine import (
 )
 
 DEFAULT_PROVIDERS = ("crossref", "arxiv", "semanticscholar", "wikipedia")
+STANDALONE_REVIEW_TERMS = (
+    "systematic review", "scoping review", "literature review",
+    "evidence synthesis", "meta-analysis", "meta analysis",
+)
 
 
 class OptionalAIEnhancer(Protocol):
@@ -84,6 +88,12 @@ def build_topic_brief(topic: str, question: str | None = None,
     )
     if len(question) > 1000:
         raise ResearchError("Research question must not exceed 1000 characters.")
+    request_text = f"{topic} {question}".casefold()
+    if any(term in request_text for term in STANDALONE_REVIEW_TERMS):
+        raise ResearchError(
+            "Standalone literature/systematic/scoping reviews, meta-analyses, and evidence synthesis belong to LABRUN. "
+            "LAB Public context scans support a defined applied study, experiment, simulation, analysis, or prototype."
+        )
     brief = {
         "schema_version": "1.0",
         "id": "auto-" + _slug(topic),
