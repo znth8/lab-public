@@ -12,31 +12,16 @@
     "prototype_development",
     "product_and_design_research",
     "human_factors_and_evaluation",
-    "mathematics_and_computational_modeling",
-    "physics_experiments",
-    "chemistry_and_materials_experiments",
-    "biology_and_life_science_experiments",
-    "earth_science_and_geospatial_studies",
-    "environmental_and_climate_research",
-    "agriculture_and_food_systems_research",
-    "public_health_research",
-    "health_science_literature_supported_studies",
-    "psychology_and_behavioral_studies",
-    "social_science_and_sociology_studies",
-    "economics_and_finance_analysis",
-    "education_research_and_evaluation",
-    "law_and_policy_research",
-    "digital_humanities_and_cultural_analytics",
-    "political_science_and_governance_research",
-    "engineering_prototyping",
-    "materials_science_and_industrial_design",
-    "human_computer_interaction_research"
+    "mathematics_and_computational_modeling"
   ],
   "supporting_methods": [
-    "natural_life_and_earth_science_experiments",
-    "social_economic_and_education_studies",
-    "computational_and_engineering_prototypes",
-    "interdisciplinary_validation"
+    "experimental_design_and_protocols",
+    "measurement_and_data_collection",
+    "quantitative_and_qualitative_analysis",
+    "statistical_model_validation",
+    "simulation_benchmarking",
+    "prototype_evaluation",
+    "study_reproducibility"
   ],
   "subject_coverage": [
     "Experimental design, measurement, and empirical validation",
@@ -88,5 +73,42 @@
     "never_silently_drop": true
   },
   "ecosystem_archive": "KIT",
-  "status": "routing_profile_candidate_not_yet_connected_to_factory"
+  "status": "routing_profile_candidate_not_yet_connected_to_factory",
+  "subject_areas": [
+    "mathematics",
+    "physics",
+    "chemistry_and_materials",
+    "biology_and_life_sciences",
+    "earth_science_and_geospatial",
+    "environmental_and_climate_sciences",
+    "agriculture_and_food_systems",
+    "public_health",
+    "health_sciences",
+    "psychology_and_behavior",
+    "social_sciences_and_sociology",
+    "economics_and_finance",
+    "education",
+    "law_and_policy",
+    "digital_humanities_and_cultural_analytics",
+    "political_science_and_governance",
+    "engineering",
+    "industrial_design",
+    "human_computer_interaction"
+  ],
+  "ownership_contract": {
+    "owns": [
+      "experimental design, execution and measurement",
+      "empirical studies using approved or synthetic data",
+      "statistical analysis and model validation",
+      "simulation and computational modelling",
+      "applied prototypes, product/design research and human-factors evaluation"
+    ],
+    "does_not_own": [
+      "standalone literature reviews and systematic evidence synthesis",
+      "cross-disciplinary source discovery as a research deliverable",
+      "standards and technology landscape reviews",
+      "research-gap synthesis without an applied study"
+    ],
+    "collaboration_rule": "LAB Public leads applied empirical and experimental work across disciplines. LABRUN leads standalone public-source discovery, literature reviews and evidence synthesis. The same subject area may appear in both repos; the task method, not the academic discipline, determines the lead."
+  }
 }
