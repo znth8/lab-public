@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "znth8/lab-public",
+  "identity": "specialist_research_repository",
+  "primary_domains": [
+    "applied_science_and_engineering",
+    "experimental_research",
+    "empirical_studies",
+    "data_science_and_ai_research",
+    "statistical_analysis",
+    "simulation_and_modeling",
+    "prototype_development",
+    "product_and_design_research",
+    "human_factors_and_evaluation"
+  ],
+  "supporting_methods": [
+    "natural_life_and_earth_science_experiments",
+    "social_economic_and_education_studies",
+    "computational_and_engineering_prototypes",
+    "interdisciplinary_validation"
+  ],
+  "subject_coverage": [
+    "Experimental design, measurement, and empirical validation",
+    "Data science, statistics, machine learning, and AI experiments",
+    "Natural-science, life-science, environmental, and engineering studies using approved data or safe simulations",
+    "Social, economic, education, behavioural, design, and human-factor studies using ethical methods and approved or synthetic data",
+    "Simulation, computational modelling, prototype engineering, and product discovery"
+  ],
+  "preferred_artifacts": [
+    "Reproducible experiment bundles and notebooks",
+    "Analysis reports, datasets with provenance, and visualizations",
+    "Simulation packages and prototype applications",
+    "Evaluation and benchmark reports",
+    "Graduated prototypes with tests and limitations"
+  ],
+  "intake_behavior": {
+    "accept_all_requests_into_tracking": true,
+    "reject_for_domain_mismatch": false,
+    "out_of_scope_action": [
+      "route",
+      "split",
+      "refer_to_factory",
+      "queue_with_reason"
+    ],
+    "restricted_action": [
+      "safe_replan",
+      "owner_approval_required",
+      "hold_with_reason"
+    ],
+    "never_silently_drop": true
+  },
+  "ecosystem_archive": "KIT",
+  "status": "routing_profile_candidate_not_yet_connected_to_factory"
+}
