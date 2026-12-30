@@ -11,7 +11,7 @@ LAB is a portable workspace for public-source research, bounded experiments, rep
 ## What is included
 
 - A bounded research engine using four fixed public metadata/discovery providers.
-- A one-topic-in autonomous research workflow that plans queries, gathers evidence, deduplicates records, expands searches, and writes a traceable report.
+- A bounded applied-study context scan that gathers public methods, datasets, measurements and evaluation context; standalone literature reviews and evidence synthesis belong to LABRUN.
 - A strict local runner for LAB-owned public/synthetic research tasks only.
 - A deterministic public-source build packager with SHA-256 manifest and short-retention CI artifact.
 - Offline integrity auditing for generated research-run artifacts.
@@ -37,10 +37,10 @@ Run the local bounded runner (offline by default):
 python -m lab_research.runner --task examples/research-task.public.example.json
 ```
 
-Direct bounded public-source research:
+Applied-study context scan (not a standalone literature review):
 
 ```bash
-python -m lab_research.autopilot --topic "autonomous research systems" --allow-network --confirm-public-data
+python -m lab_research.autopilot --topic "image classification model evaluation" --question "Which datasets, metrics and validation methods should an applied comparison study consider?" --allow-network --confirm-public-data
 ```
 
 Both network flags are deliberate consent gates. Use only public or synthetic topics and query text. Research output is written under `research/runs/` and ignored by Git by default.
@@ -52,7 +52,7 @@ Both network flags are deliberate consent gates. Use only public or synthetic to
 - Requests are sequential, rate-limited, time-bounded, size-bounded, and limited to fixed HTTPS provider hosts.
 - No automatic retry, arbitrary URL crawling, API-key requirement, paid fallback, GPU, cloud runtime, or billing.
 - Optional AI is disabled by default. No model provider or credential is configured in this public edition.
-- Reports are evidence maps, not proof of truth, consensus, causality, peer review, or research quality.
+- Context-scan reports are preliminary study-planning inputs, not systematic reviews, meta-analyses, proof of truth, consensus, causality, peer review, or research quality. Route standalone literature reviews and evidence synthesis to LABRUN.
 
 See [Research System](docs/RESEARCH_SYSTEM.md), [Source Connectors](docs/SOURCE_CONNECTORS.md), [Data & Privacy](docs/DATA_AND_PRIVACY.md), and [Build & Runner Policy](docs/BUILD_AND_RESOURCE_POLICY.md).
 
