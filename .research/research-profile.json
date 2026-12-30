@@ -21,7 +21,8 @@
     "statistical_model_validation",
     "simulation_benchmarking",
     "prototype_evaluation",
-    "study_reproducibility"
+    "study_reproducibility",
+    "bounded_public_context_retrieval_for_study_design"
   ],
   "subject_coverage": [
     "Experimental design, measurement, and empirical validation",
@@ -109,7 +110,7 @@
       "standards and technology landscape reviews",
       "research-gap synthesis without an applied study"
     ],
-    "collaboration_rule": "LAB Public leads applied empirical and experimental work across disciplines. LABRUN leads standalone public-source discovery, literature reviews and evidence synthesis. The same subject area may appear in both repos; the task method, not the academic discipline, determines the lead."
+    "collaboration_rule": "LAB Public owns applied studies, experiments, measurement, statistical analysis, simulation, modelling and prototypes. A bounded public-source context scan may support study design and evaluation, but it is not a standalone literature review, scoping/systematic review, or formal evidence synthesis. LABRUN owns those review deliverables. The method and deliverable determine the lead, not the academic subject."
   },
   "shared_capabilities": [
     "artifact_creation_and_packaging",
