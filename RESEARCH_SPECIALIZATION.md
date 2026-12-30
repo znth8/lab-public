@@ -40,3 +40,8 @@ Experiments should document hypotheses, variables, materials or datasets, ethics
 
 ## Explicit applied-research coverage
 The applied-research registry also names methods for mathematics and computational modelling; physics; chemistry and materials; biology and life sciences; earth science and geospatial studies; environment and climate; agriculture and food systems; public health; psychology and behavioural research; sociology and social science; economics and finance; education; law and policy; digital humanities and cultural analytics; political science and governance; engineering; industrial design; and human-computer interaction. Work involving people, sensitive data, or health topics must follow ethics, consent, privacy, and applicable professional boundaries.
+
+
+## Specialist boundary — LABRUN
+
+LAB Public owns applied experiments, statistical analysis, simulations, modelling, empirical validation, and prototypes. LABRUN owns standalone public-source discovery, literature/scoping/systematic reviews, evidence mapping, technology landscapes, and research-gap synthesis. Provider connectors in LAB Public may gather bounded public context needed by an applied study, but they are supporting inputs—not ownership of literature review as a research specialty. The autopilot output is a mechanical evidence map and must not be represented as a systematic review, peer review, consensus, or proof. Route standalone review and evidence-synthesis requests to LABRUN.
