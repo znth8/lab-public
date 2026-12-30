@@ -1,4 +1,4 @@
-"""One-topic-in, complete bounded research workflow. No external AI required."""
+"""Bounded public-source context scan to support LAB Public applied studies."""
 from __future__ import annotations
 
 import argparse
@@ -79,26 +79,26 @@ def build_topic_brief(topic: str, question: str | None = None,
     if not topic or len(topic) > 180:
         raise ResearchError("Topic must contain 1 to 180 characters.")
     question = (question or "").strip() or (
-        f"What does public evidence show about {topic}, including foundations, methods, "
-        "applications, limitations and open questions?"
+        f"What public context can inform the design or evaluation of an applied study of {topic}, "
+        "including prior methods, datasets, measures, reported results and limitations?"
     )
     if len(question) > 1000:
         raise ResearchError("Research question must not exceed 1000 characters.")
     brief = {
         "schema_version": "1.0",
         "id": "auto-" + _slug(topic),
-        "title": ("Autonomous research: " + topic)[:200],
+        "title": ("Applied study context: " + topic)[:200],
         "research_question": question,
         "subquestions": [
-            f"What are the foundations, concepts and scope of {topic}?",
-            f"What methods, datasets, applications and results are reported for {topic}?",
-            f"What limitations, disagreements, risks and open questions remain about {topic}?",
+            f"What prior methods, datasets, variables or measures can inform an applied study of {topic}?",
+            f"What outcomes, evaluation measures and benchmarks are reported in applied work on {topic}?",
+            f"What limitations, confounders, ethics or safety considerations should an applied study of {topic} address?",
         ],
         "search_terms": [
             topic,
-            f"{topic} research review",
-            f"{topic} methods evidence",
-            f"{topic} limitations open questions",
+            f"{topic} applied methods datasets",
+            f"{topic} measurement evaluation benchmarks",
+            f"{topic} applied study limitations validation",
         ],
         "providers": list(providers),
         "data_classification": ["public"],
@@ -159,7 +159,7 @@ def _followup_queries(topic: str, sources: list[dict[str, Any]],
             used.add(query.casefold())
         if len(queries) >= limit:
             break
-    for suffix in ("systematic review", "research limitations", "evaluation methods", "future research directions"):
+    for suffix in ("measurement and evaluation metrics", "datasets and benchmark tasks", "experimental validation methods", "limitations in applied evaluation"):
         if len(queries) >= limit:
             break
         query = f"{topic} {suffix}"
@@ -214,18 +214,18 @@ def _synthesize(brief: dict[str, Any], sources: list[dict[str, Any]]) -> tuple[s
     themes = [(word, count) for word, count in counts.most_common(15) if count >= 2]
     conflicts = _candidate_conflicts(sources)
     lines = [
-        f"# Autonomous Research Report — {brief['title']}", "",
+        f"# Applied Research Context Scan — {brief['title']}", "",
         f"- Research ID: {brief['id']}",
         f"- Generated UTC: {datetime.now(timezone.utc).replace(microsecond=0).isoformat()}",
         f"- Question: {brief['research_question']}",
         f"- Unique source records: {len(sources)}", "",
-        "> Automatically generated evidence map. This is not proof of truth, consensus, causality, peer review or research quality.",
-        "", "## Evidence synthesis", "",
+        "> Preliminary public-source context scan for an applied study. This is not a systematic/scoping review, meta-analysis, peer-review assessment, consensus detector, causal inference, or proof of truth or completeness. Standalone literature-review ownership belongs to LABRUN.",
+        "", "## Context signals (mechanical, not scientific synthesis)", "",
     ]
     if not sources:
         lines.append("No source records were retained; no conclusion can be drawn.")
     else:
-        lines.append("The workflow grouped records using recurring terms and source metadata. Every item below links to its original record.")
+        lines.append("The workflow groups metadata and short provider excerpts using recurring terms. These records are supporting context for study design or evaluation, not a critical review of the field. Every item below links to its original record.")
         lines += ["", "### Recurring themes"]
         for word, count in themes:
             refs = [
@@ -245,7 +245,7 @@ def _synthesize(brief: dict[str, Any], sources: list[dict[str, Any]]) -> tuple[s
                 f"- URL: {source.get('url') or 'not supplied'}", "",
                 source.get("excerpt") or "No abstract/extract supplied.", "",
             ]
-    lines += ["", "## Coverage and research gaps", ""]
+    lines += ["", "## Study-planning coverage and evidence gaps (lexical only)", ""]
     for item in coverage:
         refs = ", ".join(f"[{ref}]" for ref in item["matched_source_ids"]) or "none"
         lines.append(f"- {item['status']}: {item['subquestion']} Supporting records: {refs}.")
@@ -262,9 +262,12 @@ def _synthesize(brief: dict[str, Any], sources: list[dict[str, Any]]) -> tuple[s
         "- Check methods, sample, baselines, limitations, conflicts, corrections and retractions.",
         "- Relevance and citation counts are not evidence of truth or quality.",
         "", "## Conclusion boundary", "",
-        "This is an automatic evidence map, not an autonomous scientific authority. Human review is required before consequential use.", "",
+        "This scan supports an applied study, experiment, simulation, analysis or prototype. It is not a standalone literature review or systematic evidence synthesis; route those deliverables to LABRUN. Matching and conflict flags are lexical screening aids, not scientific conclusions. Human review is required before consequential use.", "",
     ]
     meta = {
+        "output_role": "applied_research_context_scan",
+        "formal_literature_review": False,
+        "standalone_literature_review_owner": "LABRUN",
         "subquestion_coverage": coverage,
         "recurring_terms": [{"term": term, "count": count} for term, count in themes],
         "potential_conflicts": [{"left": a, "right": b, "note": note} for a, b, note in conflicts],
@@ -371,6 +374,10 @@ def run_autonomous_research(
             stream.write(json.dumps(source, ensure_ascii=False, sort_keys=True) + "\n")
     workflow = {
         "workflow_version": "1.0.0",
+        "workflow_role": "applied_research_context_scan",
+        "primary_deliverable": "supporting_context_for_applied_study_experiment_simulation_analysis_or_prototype",
+        "standalone_literature_review_owner": "LABRUN",
+        "formal_literature_review": False,
         "research_id": brief["id"],
         "topic": topic,
         "research_question": brief["research_question"],
@@ -393,8 +400,8 @@ def run_autonomous_research(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="One-topic-in, fully automatic bounded LAB research.")
-    parser.add_argument("--topic", required=True, help="Public/synthetic topic; LAB builds the plan automatically.")
+    parser = argparse.ArgumentParser(description="One-topic-in, bounded public-source context scan for an applied LAB study.")
+    parser.add_argument("--topic", required=True, help="Public/synthetic topic for an applied study, experiment, simulation, analysis or prototype.")
     parser.add_argument("--question", help="Optional research question.")
     parser.add_argument("--output", type=Path, default=Path("research/runs"))
     parser.add_argument("--max-rounds", type=int, default=3)
@@ -418,6 +425,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"LAB autopilot stopped safely: {exc}", file=sys.stderr)
         return 2
     work = result["workflow"]
+    print(f"Role: {work['workflow_role']}")
     print(f"Status: {work['status']}")
     print(f"Sources: {work['total_unique_sources']}")
     print(f"Rounds: {len(work['rounds'])}")
