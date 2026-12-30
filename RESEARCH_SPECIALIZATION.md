@@ -37,3 +37,6 @@ Tasks outside LAB Public's methods should be routed or split, not silently disca
 
 ## Quality bar
 Experiments should document hypotheses, variables, materials or datasets, ethics and data classification, method, environment, code, results, uncertainty, limitations, and repeatability. Use synthetic or approved data. Include tests, provenance, and a SHA-256 manifest for distributable packages. Label preliminary findings and prototypes accurately.
+
+## Explicit applied-research coverage
+The applied-research registry also names methods for mathematics and computational modelling; physics; chemistry and materials; biology and life sciences; earth science and geospatial studies; environment and climate; agriculture and food systems; public health; psychology and behavioural research; sociology and social science; economics and finance; education; law and policy; digital humanities and cultural analytics; political science and governance; engineering; industrial design; and human-computer interaction. Work involving people, sensitive data, or health topics must follow ethics, consent, privacy, and applicable professional boundaries.
