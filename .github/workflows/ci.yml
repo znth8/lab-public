@@ -12,6 +12,9 @@ on:
       - "templates/**"
       - "tests/**"
       - "tools/**"
+      - ".research/research-profile.json"
+      - "RESEARCH_SPECIALIZATION.md"
+      - "RESEARCH_CHARTER.md"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
@@ -23,6 +26,9 @@ on:
       - "templates/**"
       - "tests/**"
       - "tools/**"
+      - ".research/research-profile.json"
+      - "RESEARCH_SPECIALIZATION.md"
+      - "RESEARCH_CHARTER.md"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
