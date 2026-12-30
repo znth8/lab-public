@@ -45,3 +45,8 @@ The applied-research registry also names methods for mathematics and computation
 ## Specialist boundary — LABRUN
 
 LAB Public owns applied experiments, statistical analysis, simulations, modelling, empirical validation, and prototypes. LABRUN owns standalone public-source discovery, literature/scoping/systematic reviews, evidence mapping, technology landscapes, and research-gap synthesis. Provider connectors in LAB Public may gather bounded public context needed by an applied study, but they are supporting inputs—not ownership of literature review as a research specialty. The autopilot output is a mechanical evidence map and must not be represented as a systematic review, peer review, consensus, or proof. Route standalone review and evidence-synthesis requests to LABRUN.
+
+
+## Shared artifact-production rule
+
+Artifact production, packaging, manifest generation, and integrity verification are cross-cutting delivery capabilities—not exclusive research specialties. This repository may produce complete artifacts for work it owns, and other specialist repositories may package their own results. Artifact format alone never changes primary research-domain ownership. External delivery or archival is a separate destination-owned process and is not considered operational until independently verified.
