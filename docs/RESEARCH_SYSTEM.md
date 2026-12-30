@@ -44,6 +44,10 @@ Runs created by the lower-level research engine include `REPORT.md`, `evidence.j
 
 Generated run output is gitignored by default. Do not commit raw run output unless independently reviewed and deliberately selected for publication.
 
-## What the synthesis means
+## Scope boundary and LABRUN handoff
 
-The synthesis is a mechanical evidence map based on provider metadata, short excerpts, and lexical overlap. It is not a systematic review, meta-analysis, peer-review assessment, consensus detector, causal inference, or proof that retrieved sources are correct or complete.
+The Autopilot output is a mechanical applied-study context scan based on provider metadata, short excerpts, and lexical overlap. It can help identify candidate methods, datasets, measurements, benchmarks, limitations, and questions to investigate before or during an applied study.
+
+It is not a standalone literature review, scoping/systematic review, meta-analysis, peer-review assessment, consensus detector, causal inference, or proof that retrieved sources are correct or complete. LABRUN owns standalone literature discovery, evidence appraisal and evidence synthesis. LAB Public owns the applied study, experiment, statistical analysis, simulation, modelling, evaluation, or prototype that uses the context scan.
+
+A context scan must not be promoted or described as a completed literature review. Every retained source requires human reading and verification before consequential use.
