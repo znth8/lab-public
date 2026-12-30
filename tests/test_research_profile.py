@@ -39,6 +39,8 @@ class ResearchProfileTests(unittest.TestCase):
         methods = self.profile["supporting_methods"]
         self.assertTrue(methods)
         self.assertEqual(len(methods), len(set(methods)))
+        self.assertIn("bounded_public_context_retrieval_for_study_design", methods)
+        self.assertNotIn("systematic_literature_review", methods)
 
     def test_artifact_production_is_shared_not_domain_owned(self):
         shared = self.profile["shared_capabilities"]
