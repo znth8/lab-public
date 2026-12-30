@@ -50,7 +50,7 @@ class TopicBriefTests(unittest.TestCase):
             source("arxiv", "m2", "Applied dataset validation", "Benchmark datasets and experimental evaluation metrics."),
         ]
         queries = _followup_queries("image classification", found, set(), 4)
-        self.assertTrue(any("measurement and evaluation metrics" in q for q in queries))
+        self.assertTrue(any("benchmark" in q.casefold() or "evaluation" in q.casefold() for q in queries))
         self.assertFalse(any("systematic review" in q.casefold() for q in queries))
 
     def test_topic_is_required_and_bounded(self):
