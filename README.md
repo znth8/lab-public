@@ -1,7 +1,7 @@
 # LAB — Research, Experiments & Product Incubation
 
 
-> Part of the six-repository public research ecosystem. Research topics across disciplines are welcome; this repository contributes through its current strengths: Public research workspace for evidence-based studies, experiments, prototypes, and reproducible reports. See [Research Charter](RESEARCH_CHARTER.md) for intake, quality, and safety principles.
+Part of the public research ecosystem. Focus: applied research, experiments, data and AI studies, reproducible prototypes, and product exploration. Read [Research Specialization](RESEARCH_SPECIALIZATION.md) for details.
 
 **LAB Public Edition `0.1.0-preview`**
 
