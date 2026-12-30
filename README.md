@@ -1,5 +1,7 @@
 # LAB — Research, Experiments & Product Incubation
 
+Part of the public research ecosystem. Focus: applied research, experiments, data and AI studies, reproducible prototypes, and product exploration. Read [Research Specialization](RESEARCH_SPECIALIZATION.md) for details.
+
 **LAB Public Edition `0.1.0-preview`**
 
 LAB is a portable workspace for public-source research, bounded experiments, reproducible prototypes, and early product exploration.

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "znth8/lab-public",
+  "identity": "specialist_research_repository",
+  "primary_domains": [
+    "applied_science_and_engineering",
+    "experimental_research",
+    "empirical_studies",
+    "data_science_and_ai_research",
+    "statistical_analysis",
+    "simulation_and_modeling",
+    "prototype_development",
+    "product_and_design_research",
+    "human_factors_and_evaluation",
+    "mathematics_and_computational_modeling"
+  ],
+  "supporting_methods": [
+    "experimental_design_and_protocols",
+    "measurement_and_data_collection",
+    "quantitative_and_qualitative_analysis",
+    "statistical_model_validation",
+    "simulation_benchmarking",
+    "prototype_evaluation",
+    "study_reproducibility"
+  ],
+  "subject_coverage": [
+    "Experimental design, measurement, and empirical validation",
+    "Data science, statistics, machine learning, and AI experiments",
+    "Natural-science, life-science, environmental, and engineering studies using approved data or safe simulations",
+    "Social, economic, education, behavioural, design, and human-factor studies using ethical methods and approved or synthetic data",
+    "Simulation, computational modelling, prototype engineering, and product discovery",
+    "mathematics and computational modeling",
+    "physics experiments",
+    "chemistry and materials experiments",
+    "biology and life science experiments",
+    "earth science and geospatial studies",
+    "environmental and climate research",
+    "agriculture and food systems research",
+    "public health research",
+    "health science literature supported studies",
+    "psychology and behavioral studies",
+    "social science and sociology studies",
+    "economics and finance analysis",
+    "education research and evaluation",
+    "law and policy research",
+    "digital humanities and cultural analytics",
+    "political science and governance research",
+    "engineering prototyping",
+    "materials science and industrial design",
+    "human computer interaction research"
+  ],
+  "preferred_artifacts": [
+    "Reproducible experiment bundles and notebooks",
+    "Analysis reports, datasets with provenance, and visualizations",
+    "Simulation packages and prototype applications",
+    "Evaluation and benchmark reports",
+    "Graduated prototypes with tests and limitations"
+  ],
+  "intake_behavior": {
+    "accept_all_requests_into_tracking": true,
+    "reject_for_domain_mismatch": false,
+    "out_of_scope_action": [
+      "route",
+      "split",
+      "refer_to_factory",
+      "queue_with_reason"
+    ],
+    "restricted_action": [
+      "safe_replan",
+      "owner_approval_required",
+      "hold_with_reason"
+    ],
+    "never_silently_drop": true
+  },
+  "ecosystem_archive": "KIT",
+  "status": "routing_profile_candidate_not_yet_connected_to_factory",
+  "subject_areas": [
+    "mathematics",
+    "physics",
+    "chemistry_and_materials",
+    "biology_and_life_sciences",
+    "earth_science_and_geospatial",
+    "environmental_and_climate_sciences",
+    "agriculture_and_food_systems",
+    "public_health",
+    "health_sciences",
+    "psychology_and_behavior",
+    "social_sciences_and_sociology",
+    "economics_and_finance",
+    "education",
+    "law_and_policy",
+    "digital_humanities_and_cultural_analytics",
+    "political_science_and_governance",
+    "engineering",
+    "industrial_design",
+    "human_computer_interaction"
+  ],
+  "ownership_contract": {
+    "owns": [
+      "experimental design, execution and measurement",
+      "empirical studies using approved or synthetic data",
+      "statistical analysis and model validation",
+      "simulation and computational modelling",
+      "applied prototypes, product/design research and human-factors evaluation"
+    ],
+    "does_not_own": [
+      "standalone literature reviews and systematic evidence synthesis",
+      "cross-disciplinary source discovery as a research deliverable",
+      "standards and technology landscape reviews",
+      "research-gap synthesis without an applied study"
+    ],
+    "collaboration_rule": "LAB Public leads applied empirical and experimental work across disciplines. LABRUN leads standalone public-source discovery, literature reviews and evidence synthesis. The same subject area may appear in both repos; the task method, not the academic discipline, determines the lead."
+  },
+  "shared_capabilities": [
+    "artifact_creation_and_packaging",
+    "sha256_integrity_manifest_generation",
+    "source_and_method_provenance",
+    "reproducible_quality_evidence"
+  ],
+  "routing_rules": {
+    "primary_owner_selection": "research_task_method_and_deliverable_not_academic_subject_name",
+    "subject_area_overlap": "intentional_when_each_repository_owns_a_different_research_method_or_deliverable",
+    "out_of_scope_action": [
+      "recommend_primary_specialist",
+      "split_cross_disciplinary_task",
+      "retain_handoff_status_until_accepted"
+    ],
+    "execution_boundary": "each_repository_executes_only_its_own_repository_scoped_work; no_shared_compute_or_cross_repository_source_execution",
+    "artifact_production": "shared_capability_not_a_primary_research_specialty",
+    "factory_integration_status": "not_connected_or_runtime_verified",
+    "kit_integration_status": "not_connected_or_runtime_verified"
+  }
+}
