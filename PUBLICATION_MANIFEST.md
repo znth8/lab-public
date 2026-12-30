@@ -9,7 +9,7 @@
 
 ## Included source files
 
-- `lab_research/__init__.py`
+- `RESEARCH_CHARTER.md` and `RESEARCH_SPECIALIZATION.md`\n- `.research/research-profile.json` (public research-domain capability profile)\n- `lab_research/__init__.py`
 - `lab_research/engine.py` (public-edition User-Agent and source URL)
 - `lab_research/autopilot.py`
 - `lab_research/audit_run.py`
