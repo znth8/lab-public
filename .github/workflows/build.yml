@@ -53,6 +53,14 @@ jobs:
           PY
 
       - name: Upload public build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-public-source-${{ github.sha }}
+          path: |
+            dist/lab-public-source.zip
+            dist/build-manifest.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Generate public validation evidence
         if: github.ref == 'refs/heads/main'
@@ -74,7 +82,7 @@ jobs:
           })
           with open("dist/kit-evidence/validation-evidence.json", "w", encoding="utf-8") as stream:
               json.dump(evidence, stream, sort_keys=True, indent=2)
-              stream.write("\\n")
+              stream.write("\n")
           PY
       - name: Upload sanitized validation evidence for KIT archive-only intake
         if: github.ref == 'refs/heads/main'
@@ -82,13 +90,5 @@ jobs:
         with:
           name: lab-public-validation-evidence-${{ github.run_id }}
           path: dist/kit-evidence/validation-evidence.json
-          if-no-files-found: error
-          retention-days: 7
-        uses: actions/upload-artifact@v4
-        with:
-          name: lab-public-source-${{ github.sha }}
-          path: |
-            dist/lab-public-source.zip
-            dist/build-manifest.json
           if-no-files-found: error
           retention-days: 7
