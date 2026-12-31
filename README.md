@@ -79,6 +79,6 @@ This is an early public preview. Offline validation, deterministic packaging, a 
 
 See [ZENITH_ENGINE.md](ZENITH_ENGINE.md) for the local execution boundary. The existing LAB research engine and runner remain authoritative; no duplicate runner was added.
 
-## Zenith engine-development and artifact-production handoff
+## Public development and artifact-production handoff
 
-See [DEV / FAC Research Handoff Contract](docs/DEV_FAC_RESEARCH_HANDOFF.md) for the boundary between LAB-PUBLIC research, engine development (DEV), artifact production (FAC), CORE integration, compute isolation, and KIT acceptance.
+See [DEV / FAC Research Handoff Contract](docs/DEV_FAC_RESEARCH_HANDOFF.md) for the boundary between LAB-PUBLIC research, public engine development (DEV), public artifact production (FAC), repository-local compute, and external delivery limitations.
