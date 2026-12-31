@@ -39,7 +39,25 @@ class TopicBriefTests(unittest.TestCase):
         brief = build_topic_brief("autonomous research systems")
         self.assertEqual(brief["providers"], ["crossref", "arxiv", "semanticscholar", "wikipedia"])
         self.assertEqual(len(brief["subquestions"]), 3)
+        self.assertIn("applied study", brief["research_question"])
+        self.assertTrue(all("applied study" in item or "applied work" in item for item in brief["subquestions"]))
         self.assertEqual(validate_brief(brief), [])
+
+    def test_followup_queries_target_applied_evaluation_not_standalone_reviews(self):
+        from lab_research.autopilot import _followup_queries
+        found = [
+            source("crossref", "m1", "Applied measurement benchmark", "Evaluation metrics for applied benchmark studies."),
+            source("arxiv", "m2", "Applied dataset validation", "Benchmark datasets and experimental evaluation metrics."),
+        ]
+        queries = _followup_queries("image classification", found, set(), 4)
+        self.assertTrue(any("benchmark" in q.casefold() or "evaluation" in q.casefold() for q in queries))
+        self.assertFalse(any("systematic review" in q.casefold() for q in queries))
+
+    def test_standalone_literature_review_intents_are_routed_to_labrun(self):
+        for phrase in ("systematic review", "scoping review", "literature review", "meta-analysis", "evidence synthesis"):
+            with self.subTest(phrase=phrase):
+                with self.assertRaisesRegex(ResearchError, "belong to LABRUN"):
+                    build_topic_brief("applied image classification", f"Please perform a {phrase}.")
 
     def test_topic_is_required_and_bounded(self):
         with self.assertRaises(ResearchError):
@@ -102,6 +120,11 @@ class WorkflowTests(unittest.TestCase):
             saved = json.loads((folder / "workflow.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["optional_ai"], "disabled")
             self.assertEqual(saved["provider_request_upper_bound"], 6)
+            self.assertEqual(saved["workflow_role"], "applied_research_context_scan")
+            self.assertEqual(saved["standalone_literature_review_owner"], "LABRUN")
+            self.assertIs(saved["formal_literature_review"], False)
+            self.assertIn("# Applied Research Context Scan", result["report"])
+            self.assertIn("not a standalone literature review", result["report"])
 
     def test_duplicates_do_not_count_as_new_sources(self):
         paper = source("crossref", "doi:10.1000/same", "A repeated research paper", "A stable abstract.")

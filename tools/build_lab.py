@@ -10,8 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 ALLOWLIST = (
-    "README.md", "VERSION", "LICENSE_STATUS.md", "SECURITY.md",
+    "README.md", "capability.json", "VERSION", "LICENSE_STATUS.md", "SECURITY.md",
     "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "PUBLICATION_MANIFEST.md",
+    "RESEARCH_CHARTER.md", "RESEARCH_SPECIALIZATION.md", ".research/research-profile.json",
     "lab_research", "tools", "schemas", "templates", "examples", "docs",
     "projects/README.md", "experiments/README.md", "research/README.md",
 )
