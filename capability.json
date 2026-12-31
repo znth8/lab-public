@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "repository": "znth8/lab-public",
+  "visibility": "public",
+  "mandate": "Public-source research context for applied studies, bounded experiments, reproducible prototypes, and early product exploration.",
+  "service_modes": [
+    "native",
+    "universal"
+  ],
+  "universal_scope": "Public-source research, evidence discovery, bounded applied-study context scans, and reproducible public/synthetic experiments within the published limits.",
+  "execution_scope": "repository_local",
+  "external_intake_enabled": false,
+  "capabilities": [
+    {
+      "id": "research.applied_context.scan",
+      "description": "Build an applied-study research brief and bounded multi-round public-source context map.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_topic",
+        "public_research_question"
+      ],
+      "outputs": [
+        "research_brief",
+        "evidence_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "lab_research/autopilot.py",
+        "tests/test_autopilot.py"
+      ]
+    },
+    {
+      "id": "research.public_metadata.discover",
+      "description": "Discover and deduplicate public metadata from the fixed approved research-provider list.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_topic",
+        "public_synthetic_query"
+      ],
+      "outputs": [
+        "source_records",
+        "provenance"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "lab_research/engine.py",
+        "tests/test_build_lab.py"
+      ]
+    },
+    {
+      "id": "research.task.plan",
+      "description": "Validate and prepare public/synthetic research task plans for the repository-local runner.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_task_json"
+      ],
+      "outputs": [
+        "validated_task_plan"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "lab_research/runner.py",
+        "tests/test_research_profile.py"
+      ]
+    },
+    {
+      "id": "build.public.source_bundle",
+      "description": "Create an allowlisted deterministic public source bundle with a SHA-256 manifest.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_source_tree"
+      ],
+      "outputs": [
+        "source_zip",
+        "build_manifest"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "tools/build_lab.py",
+        "tests/test_build_lab.py"
+      ]
+    },
+    {
+      "id": "artifact.integrity.audit",
+      "description": "Audit generated research-run artifacts and verify integrity metadata.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_or_synthetic_artifact"
+      ],
+      "outputs": [
+        "integrity_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "tools/validate_lab.py",
+        "tests/test_build_lab.py"
+      ]
+    }
+  ],
+  "constraints": {
+    "data_classes": [
+      "public",
+      "synthetic"
+    ],
+    "network_access": "fixed_https_providers_with_explicit_opt_in",
+    "max_provider_requests_per_run": 48,
+    "paid_fallback": false,
+    "arbitrary_url_crawling": false
+  },
+  "security": {
+    "private_source_access": false,
+    "credentials_required": false,
+    "remote_dispatch": false,
+    "cross_repository_access": false,
+    "shared_compute": false,
+    "paid_compute": false,
+    "external_ai": false
+  },
+  "limitations": [
+    "Research outputs are evidence maps, not proof, consensus, peer review, or independent verification.",
+    "Network research requires explicit opt-in and uses fixed public providers only.",
+    "No external task intake or cross-repository dispatch is enabled."
+  ]
+}
