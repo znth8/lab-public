@@ -34,7 +34,7 @@ LAB Public leads empirical studies, experiment design, modelling, simulation, pr
 
 Subject areas without a dedicated technical repository—including natural, life, earth, health, social, economic, education, policy, and humanities research—can be handled here when an ethical, reproducible empirical method, analysis, simulation, or prototype is appropriate. LABRUN remains the default partner for literature and evidence mapping.
 
-Tasks outside LAB Public's methods should be routed or split, not silently discarded. Factory is the intended coordinator for intake and routing.
+Tasks outside LAB Public's methods should be routed or split, not silently discarded. External coordination is not connected. The Owner or task requester must identify the authorized specialist; this repository does not implement remote intake or cross-repository routing.
 
 ## Quality bar
 Experiments should document hypotheses, variables, materials or datasets, ethics and data classification, method, environment, code, results, uncertainty, limitations, and repeatability. Subject areas may overlap with LABRUN by design; literature discovery and evidence synthesis lead to LABRUN, while experiment execution, measurement and applied modelling lead to LAB Public. Use synthetic or approved data. Include tests, provenance, and a SHA-256 manifest for distributable packages. Label preliminary findings and prototypes accurately.
