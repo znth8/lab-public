@@ -1,17 +1,16 @@
-# Zenith DEV / FAC Research Handoff Contract
+# Public DEV / FAC Research Handoff Contract
 
-This document defines the boundary between the existing LAB-PUBLIC research system and the planned DEV and FAC public repositories.
+This document defines the public handoff boundary among LAB-PUBLIC, LABRUN, DEV, and FAC. It does not define or expose private infrastructure, internal repositories, credentials, storage destinations, or live integrations.
 
-## Repository responsibilities
+## Public repository responsibilities
 
 | Repository | Owns | Must not claim |
 |---|---|---|
-| LAB-PUBLIC | Public-source discovery, bounded research, evidence maps, reproducible research runs | Engine code changes, private repository access, shared compute |
-| LABRUN | Its own bounded experiments and research packaging | General cross-repository worker service |
-| DEV | Engine-upgrade task intake, compatibility/security/performance review plans, candidate change evidence | Automatic private CORE writes, merge, production deployment |
-| FAC | Artifact briefs, production lifecycle metadata, resource ceilings, provenance and handoff manifests | GPU availability, generation success, KIT acceptance, Drive upload |
-| CORE | Private engine source, integration authority and policies | Public source of truth |
-| KIT | Artifact acceptance, deduplication and its own Drive storage | Unverified external artifact claims |
+| LAB-PUBLIC | Public-source discovery, bounded research, evidence maps, reproducible research runs | Engine code changes, private source access, shared compute |
+| LABRUN | Its own bounded public/synthetic experiments and research packaging | General cross-repository worker service |
+| DEV | Public technology evaluation, engine prototypes, compatibility/security/performance review evidence, candidate changes | Automatic consumer writes, merge, production deployment |
+| FAC | Public artifact-production recipes, manifests, quality evidence, and candidate packages | Guaranteed GPU availability, generation success, external acceptance, external upload |
+| External consumer | Independent validation, rights review, integration decisions, and destination-owned storage | Automatic acceptance based on a research report or manifest alone |
 
 ## Handoff from LAB-PUBLIC to DEV
 
@@ -19,10 +18,10 @@ LAB-PUBLIC may produce a research record containing:
 - topic and research run identifier;
 - source references and retrieval timestamps;
 - evidence excerpts or metadata permitted for public redistribution;
-- limitations, uncertainty and license review flags;
+- limitations, uncertainty and license-review flags;
 - reproducibility metadata and checksums.
 
-A research record is only a candidate input. DEV must independently validate the task envelope, target allowlist, acceptance criteria, risk, expiry, and license/security implications. A research report never authorizes a code change.
+A research record is only a candidate input. DEV must independently validate task scope, acceptance criteria, risk, expiry, and license/security implications. A research report never authorizes a code change.
 
 ## Handoff from LAB-PUBLIC to FAC
 
@@ -32,13 +31,15 @@ Research discovery must not trigger a generation job, GPU allocation, paid servi
 
 ## Compute isolation
 
-The public research runner currently belongs to LAB-PUBLIC and is restricted to LAB-PUBLIC's own bounded public/synthetic tasks. LABRUN and Runner also have repository-local execution boundaries. Neither may be repurposed as a shared worker endpoint by documentation alone.
+The public research runner belongs to LAB-PUBLIC and is restricted to LAB-PUBLIC's own bounded public/synthetic tasks. LABRUN and Runner also have repository-local execution boundaries. Neither may be repurposed as a shared worker endpoint by documentation alone.
 
-DEV and FAC must maintain separate task queues, budgets, task identities and audit trails. A future shared physical worker layer requires an explicitly authorized provider adapter, least-privilege credentials, sandboxing, budget ceilings, cancellation, provenance, and failure isolation. No such shared dispatch is enabled by this contract.
+DEV and FAC maintain separate repository-local task identities, budgets, and audit trails. A future shared physical worker layer requires an explicitly authorized provider adapter, least-privilege credentials, sandboxing, budget ceilings, cancellation, provenance, and failure isolation. No such shared dispatch is enabled by this contract.
 
-## Artifact handoff
+## External artifact delivery
 
-FAC can prepare a handoff candidate. KIT must independently verify artifact checksum, provenance, format, license, malware/safety checks as applicable, and acceptance criteria before accepting or storing it. A manifest proves integrity, not correctness, ownership, rights, or successful delivery.
+FAC can prepare a handoff candidate. Any external consumer must independently verify artifact checksum, provenance, format, license, safety checks as applicable, and acceptance criteria before accepting or storing it. A manifest proves integrity, not correctness, ownership, rights, or successful delivery.
+
+No external archive, storage account, cloud upload, or cross-repository transfer is configured or operational in this public edition. A future transfer requires a separately reviewed interface and independent receipt/read-back verification.
 
 ## Status vocabulary
 
