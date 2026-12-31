@@ -62,8 +62,8 @@
     "out_of_scope_action": [
       "route",
       "split",
-      "refer_to_factory",
-      "queue_with_reason"
+      "queue_with_reason",
+      "refer_to_primary_specialist"
     ],
     "restricted_action": [
       "safe_replan",
@@ -72,8 +72,7 @@
     ],
     "never_silently_drop": true
   },
-  "ecosystem_archive": "KIT",
-  "status": "routing_profile_candidate_not_yet_connected_to_factory",
+  "status": "profile_candidate_external_routing_not_enabled",
   "subject_areas": [
     "mathematics",
     "physics",
@@ -127,7 +126,8 @@
     ],
     "execution_boundary": "each_repository_executes_only_its_own_repository_scoped_work; no_shared_compute_or_cross_repository_source_execution",
     "artifact_production": "shared_capability_not_a_primary_research_specialty",
-    "factory_integration_status": "not_connected_or_runtime_verified",
-    "kit_integration_status": "not_connected_or_runtime_verified"
-  }
+    "external_coordinator_status": "not_connected_or_runtime_verified",
+    "external_archive_status": "not_connected_or_runtime_verified"
+  },
+  "external_archive_status": "not_connected_or_runtime_verified"
 }
