@@ -55,8 +55,8 @@ class ResearchProfileTests(unittest.TestCase):
             "research_task_method_and_deliverable_not_academic_subject_name",
         )
         self.assertTrue(rules["execution_boundary"].startswith("each_repository_executes_only_its_own"))
-        self.assertEqual(rules["factory_integration_status"], "not_connected_or_runtime_verified")
-        self.assertEqual(rules["kit_integration_status"], "not_connected_or_runtime_verified")
+        self.assertEqual(rules["external_coordinator_status"], "not_connected_or_runtime_verified")
+        self.assertEqual(rules["external_archive_status"], "not_connected_or_runtime_verified")
 
 
 if __name__ == "__main__":
