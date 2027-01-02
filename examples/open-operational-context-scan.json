@@ -1,0 +1,13 @@
+{
+  "task_type": "research",
+  "topic": "reproducible machine-learning benchmark evaluation",
+  "question": "What public practices and evaluation measures can inform an applied study comparing reproducibility across machine-learning benchmarks?",
+  "data_classification": ["public"],
+  "external_ai": false,
+  "maximum_cost_idr": 0,
+  "allow_network": true,
+  "confirm_public_data": true,
+  "max_rounds": 1,
+  "queries_per_round": 1,
+  "max_documents": 10
+}
