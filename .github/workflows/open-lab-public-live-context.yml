@@ -1,0 +1,53 @@
+name: OPEN LAB Public Live Applied Context Acceptance
+
+on:
+  push:
+    branches:
+      - open-auto-continue/lab-public-live-context-20270102
+    paths:
+      - ".github/workflows/open-lab-public-live-context.yml"
+      - "scripts/open-lab-public-live-acceptance.py"
+      - "examples/open-operational-context-scan.json"
+      - "lab_research/**"
+      - "tools/**"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-lab-public-live-context
+  cancel-in-progress: false
+
+jobs:
+  live-applied-context:
+    name: LAB Public live applied-study context scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout LAB Public source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate repository contracts
+        run: python tools/validate_lab.py
+
+      - name: Run LAB Public regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute bounded live public-source context scan and audit
+        run: python scripts/open-lab-public-live-acceptance.py
+
+      - name: Upload applied-context result and evidence to this workflow run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: open-lab-public-live-context-acceptance
+          path: dist/open-lab-public-context-acceptance/**
+          if-no-files-found: error
+          retention-days: 7
