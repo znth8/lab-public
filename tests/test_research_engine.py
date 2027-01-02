@@ -88,6 +88,17 @@ class ParserTests(unittest.TestCase):
         self.assertNotIn("<jats:p>", items[0]["excerpt"])
         self.assertLessEqual(len(items[0]["excerpt"].split()), 26)
 
+    def test_arxiv_http_ids_are_upgraded_only_for_official_hosts(self):
+        legacy = ARXIV.replace("https://arxiv.org/abs/", "http://arxiv.org/abs/")
+        items = _parse_arxiv(legacy, "research workflow", 5, 500)
+        self.assertEqual(items[0]["url"], "https://arxiv.org/abs/2501.01234")
+        self.assertEqual(items[0]["domain"], "arxiv.org")
+
+    def test_arxiv_unapproved_source_host_is_rejected(self):
+        unsafe = ARXIV.replace("https://arxiv.org/abs/", "http://example.invalid/abs/")
+        with self.assertRaisesRegex(ResearchError, "fixed HTTPS host allowlist"):
+            _parse_arxiv(unsafe, "research workflow", 5, 500)
+
     def test_arxiv(self):
         items = _parse_arxiv(ARXIV, "research workflow", 5, 500)
         self.assertEqual(items[0]["published"], "2025-01-03")

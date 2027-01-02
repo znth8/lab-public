@@ -283,6 +283,12 @@ def _parse_arxiv(xml_text: str, query: str, limit: int, excerpt_chars: int) -> l
         if not title:
             continue
         url = (entry.findtext("atom:id", default="", namespaces=ns) or "").strip()
+        parsed_url = urlparse(url)
+        if parsed_url.scheme == "http" and parsed_url.hostname in {"arxiv.org", "export.arxiv.org"}:
+            url = parsed_url._replace(scheme="https").geturl()
+            parsed_url = urlparse(url)
+        if parsed_url.scheme != "https" or parsed_url.hostname not in {"arxiv.org", "export.arxiv.org"}:
+            raise ResearchError("arXiv returned a URL outside the fixed HTTPS host allowlist.")
         published = (entry.findtext("atom:published", default="", namespaces=ns) or "")[:10]
         authors = [
             _clean_text(author.findtext("atom:name", default="", namespaces=ns))
