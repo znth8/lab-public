@@ -56,6 +56,7 @@ def main() -> None:
             "--output", str(output_root),
             "--max-rounds", "1",
             "--queries-per-round", "1",
+            "--max-documents", "10",
             "--allow-network",
             "--confirm-public-data",
         ]
